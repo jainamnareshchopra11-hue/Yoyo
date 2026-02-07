@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ranya — This Is About You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+background:#0c0d14;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+color:#f4f4f6;
+display:flex;
+justify-content:center;
+padding:40px 16px;
+}
+
+.card{
+max-width:680px;
+width:100%;
+background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+border-radius:26px;
+padding:34px 26px;
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 40px 120px rgba(0,0,0,.7);
+}
+
+h1{margin:0}
+.sub{opacity:.6;margin-top:6px}
+
+.section{
+margin-top:26px;
+}
+
+.q{
+font-size:18px;
+margin-bottom:12px;
+}
+
+.opt{
+padding:12px 14px;
+border-radius:14px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.14);
+margin-bottom:10px;
+cursor:pointer;
+}
+
+.opt:active{
+transform:scale(.98);
+}
+
+.result{
+margin-top:28px;
+padding:18px;
+border-radius:18px;
+background:rgba(255,77,136,.12);
+border:1px solid rgba(255,77,136,.3);
+line-height:1.9;
+display:none;
+font-size:18px;
+}
+
+.final{
+margin-top:18px;
+font-weight:600;
+color:#ff6fa5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Ranya</h1>
+<div class="sub">Tap your answers — this builds my message to you.</div>
+
+<div class="section">
+<div class="q">Our most special memory?</div>
+<div class="opt" onclick="pick(0,'Benne dosa — where hours felt like minutes.')">Benne dosa date</div>
+<div class="opt" onclick="pick(0,'Marine Drive — just sitting together.')">Marine Drive</div>
+</div>
+
+<div class="section">
+<div class="q">What stands out about you?</div>
+<div class="opt" onclick="pick(1,'You care about people naturally.')">Your caring nature</div>
+<div class="opt" onclick="pick(1,'The way you try to understand.')">“Talk to me — help me understand”</div>
+</div>
+
+<div class="section">
+<div class="q">When did you look unforgettable?</div>
+<div class="opt" onclick="pick(2,'Traditional day — you in that kurti.')">Kurti day</div>
+<div class="opt" onclick="pick(2,'Westside day — balloon moment.')">Westside visit</div>
+</div>
+
+<div class="section">
+<div class="q">How I feel with you?</div>
+<div class="opt" onclick="pick(3,'I feel calm, happy, alive.')">Calm + happy + alive</div>
+</div>
+
+<div id="out" class="result"></div>
+
+</div>
+
+<script>
+let answers=["","","",""];
+
+function pick(i,text){
+answers[i]=text;
+
+if(answers.every(a=>a!=="")){
+show();
+}
+}
+
+function show(){
+let box=document.getElementById("out");
+box.style.display="block";
+box.innerHTML=
+"This is why I built this for you —<br><br>"
++answers[0]+"<br>"
++answers[1]+"<br>"
++answers[2]+"<br>"
++answers[3]+"<br><br>"
++"I love you.<br>"
++"I admire you.<br>"
++"Not casually — intentionally."
++"<div class='final'>Will you be my Valentine? — Jainam</div>";
+}
+</script>
+
+</body>
+</html>
